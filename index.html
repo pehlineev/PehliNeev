@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pehli Neev helps you explore property buying and selling opportunities with clarity and confidence.">
+<meta name="theme-color" content="#ffffff">
+<title>Pehli Neev | Buy & Sell Property</title>
+<style>
+:root{--green:#76BF00;--charcoal:#494848;--ink:#171918;--muted:#777b76;--paper:#fff;--soft:#f5f7f2;--line:#e8ebe4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1240px,90%);margin:auto}
+header{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid rgba(30,30,30,.08)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{width:135px;height:72px;display:flex;align-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:600;color:#363936}
+.links a:hover{color:var(--green)}
+.pill{background:#171918;color:#fff;padding:12px 20px;border-radius:30px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;transition:.2s}
+.pill:hover{background:var(--green);color:#fff}
+.menu-toggle{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:740px;padding:142px 0 0;position:relative;overflow:hidden;background:linear-gradient(180deg,#e8f0f2 0%,#f7f8f4 57%,#fff 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 42%,rgba(255,255,255,.88),transparent 45%),radial-gradient(ellipse at 85% 26%,rgba(255,255,255,.7),transparent 36%);pointer-events:none}
+.hero-inner{position:relative;text-align:center;z-index:1}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:#59614f}
+h1{font-size:clamp(58px,10.3vw,136px);letter-spacing:-.085em;line-height:.91;margin:20px 0 18px;font-weight:850;color:#111}
+h1 .dot{color:var(--green)}
+.hero-sub{font-size:15px;color:#545a54;max-width:540px;margin:0 auto 22px}
+.hero-image{height:365px;max-width:1000px;margin:22px auto 0;position:relative;overflow:hidden}
+.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 48%;mix-blend-mode:multiply;mask-image:linear-gradient(to bottom,#000 0%,#000 66%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,transparent 100%)}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#fff 0%,transparent 34%);pointer-events:none}
+.hero-cta{margin-top:5px}
+.intro{padding:78px 0 76px}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center}
+.plus{font-size:26px;color:var(--green);line-height:1}
+.intro-copy h2{font-size:clamp(25px,3.2vw,39px);letter-spacing:-1.4px;line-height:1.17;color:var(--charcoal);margin:14px 0}
+.intro-copy p{max-width:580px;color:var(--muted);font-size:15px}
+.stats{display:grid;gap:22px}
+.stat{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.stat strong{font-size:39px;line-height:1;font-weight:500;letter-spacing:-2px;color:#202321}
+.stat span{font-size:12px;color:#777;line-height:1.4}
+.intro-link{margin-top:18px}
+.feature-photo{height:490px;overflow:hidden;background:#e7e9e4}
+.feature-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.statement{padding:64px 0 82px}
+.statement-top{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
+.statement small{font-size:11px;color:#737970;text-transform:uppercase;letter-spacing:1.6px;font-weight:700}
+.statement h2{font-size:clamp(35px,5vw,61px);line-height:.98;letter-spacing:-3px;color:#202321;margin:12px 0 0;max-width:600px}
+.statement-top p{max-width:300px;color:var(--muted);font-size:13px;margin:0 0 5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--soft);padding:27px 25px;min-height:210px;border-top:2px solid var(--green)}
+.card .number{font-size:12px;color:var(--green);font-weight:800;letter-spacing:1px}
+.card h3{font-size:19px;margin:20px 0 8px;color:var(--charcoal)}
+.card p{font-size:13px;color:var(--muted);margin:0}
+.buy-sell{padding:72px 0;background:#f7f8f5}
+.buy-sell-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.action-card{background:#fff;padding:36px;min-height:270px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.action-card h3{font-size:34px;letter-spacing:-1.4px;margin:12px 0}
+.action-card p{font-size:14px;color:var(--muted);max-width:400px}
+.arrow{font-size:23px;color:var(--green)}
+.contact{padding:85px 0}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px}
+.contact h2{font-size:clamp(35px,4.5vw,54px);letter-spacing:-2px;line-height:1.02;margin:14px 0;color:#202321}
+.contact-copy p{color:var(--muted);font-size:14px;max-width:400px}
+form{padding:30px;border:1px solid var(--line);background:#fff}
+label{font-size:12px;font-weight:700;display:block;margin:0 0 7px;color:#464b44}
+input,textarea,select{width:100%;border:1px solid #dfe3dc;border-radius:2px;padding:13px 14px;margin-bottom:17px;font:inherit;font-size:14px;background:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+textarea{min-height:100px;resize:vertical}
+.submit{border:0;cursor:pointer}
+.form-note{font-size:11px;color:#858981;margin:12px 0 0}
+footer{background:#F5F7F2;color:#171717;padding:27px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px}
+.foot-logo{background:#F5F7F2;border-radius:2px;width:110px;height:58px;object-fit:contain;padding:3px}
+@media(max-width:760px){
+ .nav{height:70px}.logo{width:105px;height:62px}.links{gap:12px}.links a:not(.pill){display:none}
+ .hero{min-height:620px;padding-top:120px}h1{font-size:clamp(55px,14vw,90px)}
+ .hero-image{height:290px;margin-top:28px}
+ .intro-grid,.contact-grid{grid-template-columns:1fr;gap:35px}
+ .intro{padding:58px 0}.stats{grid-template-columns:1fr 1fr;gap:18px}
+ .stat{grid-template-columns:1fr;gap:7px}.stat strong{font-size:32px}
+ .feature-photo{height:330px}.statement{padding:55px 0}
+ .statement-top{display:block}.statement-top p{margin-top:20px}
+ .cards{grid-template-columns:1fr}.card{min-height:170px}
+ .buy-sell{padding:55px 0}.buy-sell-grid{grid-template-columns:1fr}
+ .action-card{min-height:230px;padding:27px}
+ .contact{padding:60px 0}form{padding:22px}
+ .foot{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+ 
+ <style>
+  .logo img {
+    width: 65px;
+    height: auto;
+    object-fit: contain;
+  }
+</style>
+<div class="logo">
+  <a href="/">
+    <img src="assets/pehli-neev-logo.png" alt="Pehli Neev Logo">
+  </a>
+</div>
+ 
+  <nav class="links" aria-label="Main navigation">
+   <a href="#buy">Buy Property</a><a href="#sell">Sell Property</a><a href="#about">About</a><a href="#contact">Contact</a>
+   <a class="pill" href="#contact">Let's Talk ↗</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="wrap hero-inner">
+   <div class="kicker">A stronger start to your property journey</div>
+   <h1>Buy<span class="dot">.</span> Sell<span class="dot">.</span><br>Move Forward<span class="dot">.</span></h1>
+   <p class="hero-sub">The right property decision begins with the right guidance. Explore opportunities with Pehli Neev.</p>
+   <a class="pill hero-cta" href="#contact">Start Your Property Journey ↗</a>
+   <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85" alt="Contemporary luxury home surrounded by greenery">
+   </div>
+  </div>
+ </section>
+
+ <section class="intro" id="about">
+  <div class="wrap intro-grid">
+   <div class="intro-copy">
+    <div class="plus">✳</div>
+    <h2>Built on trust and focused on helping you make your next property move.</h2>
+    <p>Whether you're looking to buy a home or sell a property, Pehli Neev helps you take the next step with a clear understanding of your requirements and goals.</p>
+    <a class="pill intro-link" href="#contact">Know More ↗</a>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong>BUY</strong><span>Explore homes and properties that match your needs.</span></div>
+    <div class="stat"><strong>SELL</strong><span>Connect with people looking for the right property.</span></div>
+    <div class="stat"><strong>LOCAL</strong><span>Property conversations shaped around your location and goals.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap">
+  <div class="feature-photo">
+   <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=85" alt="Modern home exterior with landscaped garden">
+  </div>
+ </section>
+
+ <section class="statement">
+  <div class="wrap">
+   <div class="statement-top">
+    <div><small>Your journey. Your property. Your decision.</small><h2>Your trusted partner<br>in real estate.</h2></div>
+    <p>From exploring your next address to finding the right buyer, begin with a conversation that puts your requirements first.</p>
+   </div>
+   <div class="cards">
+    <article class="card"><div class="number">01 / BUY</div><h3>Find your place</h3><p>Explore residential and commercial properties for your next move.</p></article>
+    <article class="card"><div class="number">02 / SELL</div><h3>Move with confidence</h3><p>Tell us about your property and connect with prospective buyers.</p></article>
+    <article class="card"><div class="number">03 / GUIDANCE</div><h3>Make an informed choice</h3><p>Discuss your requirements, priorities and property goals with our team.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="buy-sell">
+  <div class="wrap buy-sell-grid">
+   <article class="action-card" id="buy">
+    <div><div class="number">FOR PROPERTY BUYERS</div><h3>Looking to buy?</h3><p>Share your preferred location, property type and budget. Let's explore suitable options.</p></div>
+    <a class="arrow" href="#contact" aria-label="Enquire about buying">↗</a>
+   </article>
+   <article class="action-card" id="sell">
+    <div><div class="number">FOR PROPERTY OWNERS</div><h3>Looking to sell?</h3><p>Have a property to sell? Tell us about it and start a conversation with Pehli Neev.</p></div>
+    <a class="arrow" href="#contact" aria-label="Enquire about selling">↗</a>
+   </article>
+  </div>
+ </section>
+
+ <section class="contact" id="contact">
+  <div class="wrap contact-grid">
+   <div class="contact-copy">
+    <div class="kicker">Let's connect</div>
+    <h2>Let's make your next move count.</h2>
+    <p>Buying or selling, tell us what you're looking for. Our team will get in touch to understand your property requirement.</p>
+    <p><strong>Pehli Neev</strong><br>Buy • Sell • Property Solutions</p>
+   </div>
+   <form name="property-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="property-enquiry">
+    <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
+ 
+ 
+ <style>
+/* Contact section */
+.contact-box {
+    border: 0px solid #e5e5e5;
+    padding: 0px 35px;
+    background: #fff;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.contact-box .small-heading {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.contact-box h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    color: #171717;
+    margin-bottom: 12px;
+}
+
+.contact-box .description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border: 1px solid #e5e5e5;
+    text-decoration: none;
+    color: #76BF00;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover {
+    background: #171717;
+    color: #76BF00;
+    border-color: #171717;
+}
+
+.contact-links a span {
+    font-size: 19px;
+}
+
+.contact-note {
+    font-size: 12px;
+    color: #76BF00;
+    margin-top: 25px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .contact-box {
+        padding: 30px 20px;
+    }
+
+    .contact-box h2 {
+        font-size: 27px;
+    }
+}
+</style>
+
+<div class="contact-box">
+
+    <div class="small-heading">LET'S CONNECT</div>
+
+    <h2>We'd love to hear from you.</h2>
+
+    <p class="description">
+        Have a property requirement or looking to sell?
+        Connect with our team directly through your
+        preferred platform.
+    </p>
+
+    <div class="contact-links">
+
+        <!-- Call -->
+        <a href="tel:+919876543210">
+            <div>Call Us</div>
+            <span>↗</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/917973998989"
+           target="_blank" rel="noopener">
+            <div>WhatsApp</div>
+            <span>↗</span>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/pehli_neev/"
+           target="_blank" rel="noopener">
+            <div>Instagram</div>
+            <span>↗</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/people/Pehli-Neev/61550911775236/"
+           target="_blank" rel="noopener">
+            <div>Facebook</div>
+            <span>↗</span>
+        </a>
+
+    </div>
+</div>
+   </form>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot">
+
+<a href="https://www.franchisexpert.in" target="_blank"
+   style="text-decoration: none; font-size: 12px; font-weight: bold;">
+  <span style="color: #6B6A6A;">Franchise  </span><span style="color: #76BF00;">Xpert</span>
+</a>
+
+ <span>© <span id="year"></span> Pehli Neev. All rights reserved.</span>
+ <span style="color: #6B6A6A;">Call @ +91 7973 99 8989</span>
+</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
